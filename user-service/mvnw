@@ -1,0 +1,13 @@
+#!/bin/sh
+# Lightweight Maven wrapper delegating to local Maven installation.
+# Ensures ./mvnw spring-boot:run works even without the Takari wrapper.
+if [ -z "$JAVA_HOME" ] && [ -d "/opt/homebrew/Cellar/openjdk@21/21.0.9/libexec/openjdk.jdk/Contents/Home" ]; then
+  export JAVA_HOME="/opt/homebrew/Cellar/openjdk@21/21.0.9/libexec/openjdk.jdk/Contents/Home"
+fi
+
+if ! command -v mvn >/dev/null 2>&1; then
+  echo "Error: Maven (mvn) is not installed or not on PATH." >&2
+  exit 1
+fi
+mvn "$@"
+
